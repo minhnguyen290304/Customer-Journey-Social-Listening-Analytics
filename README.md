@@ -1,4 +1,4 @@
-# 🚆 V-Platform Customer Intelligence: From Data Engineering to AI-powered Decision Intelligence
+# 🚆 V-Platform Customer Intelligence: From Data Engineering to AI-powered Decision Intelligence 
 
 > **An end-to-end Customer Intelligence platform integrating Product Analytics, Social Listening, NLP-powered customer feedback analysis, and AI-driven decision support to transform raw behavioral and customer data into actionable business intelligence.**
 
