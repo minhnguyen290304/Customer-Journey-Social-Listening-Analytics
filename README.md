@@ -522,7 +522,7 @@ The analytical solution consists of four Metabase dashboards.
 
 ## 5.1. Executive Overview
 
-![Executive Overview](docs/images/executive-overview.png)
+![Executive Overview](docs/images/executive-overview.jpg)
 
 The Executive Overview dashboard consolidates key behavioral and transactional metrics into a single monitoring interface.
 
@@ -563,7 +563,7 @@ This dashboard serves as the primary entry point for monitoring overall booking 
 
 ## 5.2. Search Journey
 
-![Search Journey](docs/images/search-journey.png)
+![Search Journey](docs/images/search-journey.jpg)
 
 The Search Journey dashboard examines user behavior during the initial booking stage.
 
@@ -606,7 +606,7 @@ This dashboard helps evaluate search experience efficiency and user navigation b
 
 ## 5.3. Trip Journey
 
-![Trip Journey](docs/images/trip-journey.png)
+![Trip Journey](docs/images/trip-journey.jpg)
 
 The Trip Journey dashboard analyzes user interactions after search results are displayed.
 
@@ -651,7 +651,7 @@ Groups journeys by travel duration to understand customer preferences.
 
 ## 5.4. Payment Journey
 
-![Payment Journey](docs/images/payment-journey.png)
+![Payment Journey](docs/images/payment-journey.jpg)
 
 The Payment Journey dashboard evaluates the final stages of the booking process.
 
@@ -860,7 +860,7 @@ The pipeline is designed to support structured JSON output and subsequent SQL-ba
 
 ## 6.5. Customer Experience Monitoring
 
-![Social Listening Overview](docs/images/social-listening-overview.png)
+![Social Listening Overview](docs/images/social-listening-overview.jpg)
 
 The Social Listening dashboard consolidates customer feedback into several analytical dimensions.
 
