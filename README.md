@@ -1,25 +1,36 @@
-# 🚆 Vexere – Customer Journey & Social Listening Analytics
+# 🚆 V-Platform Customer Intelligence: From Data Engineering to AI-powered Decision Intelligence
 
-> **An end-to-end data analytics solution that combines user behavioral analytics, booking funnel analysis, payment performance monitoring, and social listening to deliver actionable insights into Vexere's digital customer experience.**
+> **An end-to-end Customer Intelligence platform integrating Product Analytics, Social Listening, NLP-powered customer feedback analysis, and AI-driven decision support to transform raw behavioral and customer data into actionable business intelligence.**
 
 ---
 
 ## Project Overview
 
-In the digital transportation industry, understanding customer behavior requires more than simply tracking the number of bookings or completed transactions. Every interaction across the booking journey generates valuable behavioral data that can reveal user preferences, conversion bottlenecks, and operational inefficiencies.
+In the digital transportation industry, understanding customer experience requires more than monitoring booking volumes or collecting customer reviews. Every interaction with a booking application generates behavioral data, while customer feedback provides valuable information about service quality, product usability, and operational issues.
 
-At the same time, customer reviews across digital platforms provide an additional perspective on service quality, application usability, payment experience, and customer satisfaction.
+However, these data sources are often analyzed independently. Behavioral analytics explains what users do, while customer reviews explain what users experience. Without integrating these perspectives, organizations may struggle to identify the underlying causes of conversion problems and customer dissatisfaction.
 
-This project develops an integrated analytics solution for Vexere by combining two complementary analytical domains:
+This project develops an integrated **Customer Intelligence platform for Vexere**, combining data engineering, product analytics, social listening, natural language processing, business intelligence, and AI-powered decision support.
 
-- **Customer Journey Analytics:** Processing and analyzing application tracking events to understand user behavior across the entire booking funnel.
-- **Social Listening Analytics:** Analyzing customer reviews from App Store and Google Play to identify sentiment patterns, recurring complaints, and customer experience issues.
+The platform is designed around three major analytical components:
 
-The solution leverages **PostgreSQL** for data storage and analytical querying, **SQL** for data transformation and KPI engineering, **Metabase** for interactive dashboard development, and **Docker Compose** for local infrastructure deployment.
+**1. Product Analytics**
 
-By integrating behavioral event data and customer feedback into a unified analytical environment, the project provides both quantitative and qualitative perspectives on customer experience.
+Analyzes application tracking events to reconstruct the customer booking journey, measure funnel conversion, identify behavioral patterns, and evaluate payment performance.
 
-#### The project consists of 9 main parts:
+**2. Social Listening & Customer Voice Analytics**
+
+Collects customer reviews from App Store and Google Play, processes textual feedback using NLP, and applies sentiment analysis and Aspect-Based Sentiment Analysis (ABSA) to identify specific customer experience issues.
+
+**3. AI-powered Decision Intelligence**
+
+Connects analytical datasets with an AI-powered analytical assistant designed to investigate business questions, synthesize cross-source insights, generate executive reports, and identify abnormal operational patterns.
+
+The solution combines **Python, PostgreSQL, FastAPI, n8n, Metabase, Gemini API, and Qwen2.5-7B-Instruct**, supported by a containerized infrastructure using Docker Compose.
+
+Rather than building isolated dashboards, the project aims to establish a unified analytical architecture where data ingestion, transformation, analytical querying, AI interpretation, and automated reporting operate as interconnected components.
+
+#### The project consists of 12 main parts:
 
 ```text
 1. Project Objectives
@@ -28,50 +39,78 @@ By integrating behavioral event data and customer feedback into a unified analyt
 
 3. Technical Architecture
 
-4. Data Engineering & Database Design
+4. Data Engineering & Database Architecture
+      4.1. PostgreSQL Infrastructure
+      4.2. Raw → Processed → Analytics Architecture
+      4.3. Data Quality & Deduplication
+      4.4. SQL-based Data Transformation
 
-5. Customer Journey Analytics
+5. Product Analytics
       5.1. Executive Overview
       5.2. Search Journey
       5.3. Trip Journey
       5.4. Payment Journey
 
-6. Social Listening Analytics
+6. Social Listening & NLP Analytics
+      6.1. Data Collection & Crawling
+      6.2. Text Preprocessing
+      6.3. Sentiment Analysis
+      6.4. Aspect-Based Sentiment Analysis
+      6.5. Customer Experience Monitoring
 
-7. Key Analytical Findings
+7. Workflow Automation & Orchestration
+      7.1. FastAPI Worker
+      7.2. n8n Workflow Orchestration
+      7.3. Scheduled Data Processing
 
-8. Technology Stack & Deployment
+8. AI-powered Decision Intelligence
+      8.1. AI Analyst Architecture
+      8.2. Analytical Tool Integration
+      8.3. Cross-source Intelligence
+      8.4. AI-generated Business Insights
 
-9. Future Enhancements
+9. Automated Reporting & Anomaly Detection
+      9.1. Daily Intelligence Report
+      9.2. Anomaly Alert Report
+      9.3. Automated Report Delivery
+
+10. Technology Stack & Infrastructure Deployment
+
+11. Key Analytical Findings
+
+12. Future Enhancements
 ```
 
 ---
 
 # 1. Project Objectives
 
-The primary objective is to build an integrated analytics environment capable of transforming raw behavioral events and customer feedback into structured analytical datasets and interactive business intelligence dashboards.
+The primary objective is to develop an integrated Customer Intelligence platform that transforms raw application events and unstructured customer feedback into structured analytical information and AI-assisted business insights.
 
 Specifically, the project aims to:
 
-- Build a structured data storage environment using PostgreSQL to manage behavioral tracking events and customer review data.
-- Process raw event-level data into meaningful analytical metrics using SQL.
-- Reconstruct the customer booking journey through event-based behavioral analysis.
-- Measure conversion rates, funnel drop-offs, booking performance, and payment tracking coverage.
-- Analyze customer reviews using rating, sentiment, and aspect-level classifications.
-- Develop interactive dashboards using Metabase to support operational monitoring and data-driven decision-making.
-- Establish a containerized analytics infrastructure using Docker Compose.
+- Build a centralized PostgreSQL database for storing behavioral tracking events and customer feedback.
+- Develop a structured data architecture separating raw, processed, and analytical datasets.
+- Implement Python-based crawlers to collect customer reviews from digital platforms.
+- Automate data ingestion, preprocessing, and analytical processing using n8n.
+- Apply NLP, sentiment analysis, and Aspect-Based Sentiment Analysis to understand customer feedback.
+- Reconstruct the customer booking journey using SQL-based event analytics.
+- Measure booking funnel conversion, payment performance, and customer behavior.
+- Develop interactive Metabase dashboards for Product Analytics and Social Listening.
+- Integrate an AI-powered analytical assistant capable of interpreting structured analytical data.
+- Develop automated reporting workflows for daily business intelligence and anomaly notifications.
 
-The overall objective is to demonstrate how data engineering, SQL analytics, and business intelligence can be integrated into a practical customer experience analytics solution.
+Ultimately, the project demonstrates how traditional business intelligence can evolve into an integrated decision-support platform through the combination of data engineering, advanced analytics, workflow automation, and generative AI.
 
 ---
 
 # 2. Data Sources & Dataset Overview
 
-The project works with two major data domains: application behavioral tracking data and customer review data.
+The platform integrates two primary data domains: application behavioral tracking data and customer-generated feedback.
 
-## 2.1. Customer Journey Tracking Dataset
+## 2.1. Product Analytics Dataset
 
-The behavioral dataset contains application tracking events collected from Vexere's train booking journey.
+The behavioral dataset contains application tracking events collected throughout Vexere's train booking journey.
 
 Each record represents an individual user interaction with the application, providing information about the event type, device, timestamp, and associated booking context.
 
@@ -95,13 +134,11 @@ Each record represents an individual user interaction with the application, prov
 | device_id | STRING | Unique device identifier |
 | device_type | STRING | Device category |
 | product_type | STRING | Product category |
-| event_name | STRING | Name of the tracking event |
-| screen_name | STRING | Application screen associated with the event |
-| event_time | DATETIME | Timestamp of the event |
+| event_name | STRING | Tracking event name |
+| screen_name | STRING | Application screen |
+| event_time | DATETIME | Event timestamp |
 
 ### Event Taxonomy
-
-The tracking dataset captures multiple stages of the customer booking journey.
 
 | Event | Description |
 |---|---|
@@ -116,58 +153,63 @@ The tracking dataset captures multiple stages of the customer booking journey.
 | `coupon_apply` | User applies a promotional coupon |
 | `server_cancel` | Booking is cancelled by the server |
 
-### Semi-Structured JSON Attributes
+### Semi-structured JSON Attributes
 
-In addition to standard event columns, the dataset contains several JSON-based attributes that provide additional behavioral context.
+The tracking dataset also contains JSON-based attributes that provide additional context for behavioral analysis.
 
 | JSON Attribute | Description |
 |---|---|
-| `product_trip` | Train trip information and pricing details |
-| `sort` | Sorting configuration and user interactions |
-| `filter` | Filtering conditions applied by users |
-| `route_page_result` | Search results and route-related information |
+| `product_trip` | Train trip information and pricing |
+| `sort` | Sorting configuration |
+| `filter` | Filtering conditions |
+| `route_page_result` | Search results and route information |
 
-These semi-structured fields provide additional analytical dimensions without requiring every attribute to be stored as an individual relational column.
+These attributes enable additional analytical dimensions without requiring every nested field to be stored as an individual relational column.
 
 ---
 
 ## 2.2. Social Listening Dataset
 
-The second dataset contains customer reviews collected from two major mobile application distribution platforms:
+The Social Listening module collects customer reviews from mobile application distribution platforms.
 
-- App Store
-- Google Play
+### Integrated Data Sources
 
-Unlike behavioral tracking data, customer reviews provide unstructured textual information describing real user experiences, complaints, and satisfaction levels.
+| Platform | Data Type | Implementation Status |
+|---|---|---|
+| Google Play | Application reviews | Implemented |
+| App Store | Application reviews | Implemented |
+| Facebook | Public discussions and feedback | Future integration |
+| Threads | Public discussions and feedback | Future integration |
+| Google Reviews | Customer reviews | Future integration |
 
-The dataset supports analysis across several dimensions:
+The current automated collection pipeline focuses on Google Play and App Store. Other platforms are included in the broader Social Listening architecture but are not represented as completed integrations.
+
+### Review Data Structure
 
 | Column | Description |
 |---|---|
 | `platform` | Review source |
 | `rating` | Customer rating |
-| `aspect` | Customer experience aspect |
+| `aspect` | Customer experience category |
 | `sentiment` | Sentiment classification |
 | `review_content` | Original review text |
 
-The analytical dataset also supports review status monitoring, including pending reviews.
-
 ### Customer Experience Aspects
 
-Customer feedback is organized into multiple experience categories:
+Customer feedback is categorized into eight primary experience dimensions:
 
-- App Usability
-- Booking & Search
-- Customer Support
-- Payment
-- Pricing & Promotion
-- Refund & Cancellation
-- Service Quality
-- Trip & Ticket Information
+1. App Usability
+2. Booking & Search
+3. Customer Support
+4. Payment
+5. Pricing & Promotion
+6. Refund & Cancellation
+7. Service Quality
+8. Trip & Ticket Information
 
-These categories allow customer feedback to be analyzed beyond overall ratings, helping identify specific areas that negatively influence customer experience.
+This classification enables customer feedback to be analyzed at a more granular level than overall application ratings.
 
-### Dataset Statistics
+### Social Listening Dashboard Statistics
 
 | Metric | Value |
 |---|---:|
@@ -175,128 +217,258 @@ These categories allow customer feedback to be analyzed beyond overall ratings, 
 | Average Rating | 3.14 |
 | Negative Aspect Mentions | 120 |
 | Pending Reviews | 5 |
-| Review Platforms | 2 |
+
+The dashboard represents an analytical snapshot. Processing pipeline counts may differ depending on the ingestion batch and processing stage.
 
 ---
 
 # 3. Technical Architecture
 
-The solution is organized into two analytical pipelines that operate on different data domains and converge at the business intelligence layer.
+The platform is designed around three interconnected layers: Data Engineering, Analytics, and AI-powered Decision Intelligence.
 
-The first pipeline focuses on behavioral event analytics. Raw tracking events are stored in PostgreSQL, where SQL queries are used to aggregate event-level information into sessions, booking funnel metrics, payment performance indicators, and other analytical measures.
+The first layer collects and stores raw data from application tracking events and external review platforms. Python handles data crawling and processing, while PostgreSQL serves as the centralized data storage environment.
 
-The second pipeline focuses on social listening. Customer reviews are structured around platform, rating, sentiment, and experience aspects, allowing the analytical layer to monitor customer satisfaction and identify recurring negative feedback.
+The second layer transforms raw information into structured analytical datasets. SQL queries support behavioral aggregation, funnel analysis, payment metrics, and social listening analysis. Metabase provides the visualization layer.
 
-Both analytical domains are exposed through Metabase, providing a centralized environment for interactive dashboard development and operational monitoring.
+The third layer extends conventional analytics through AI-assisted interpretation and automated reporting. FastAPI exposes backend processing capabilities, while n8n orchestrates scheduled workflows and external integrations. Gemini is intended to interpret analytical results and generate executive-facing reports.
 
-### Architecture Overview
+Qwen2.5-7B-Instruct is used as the model for aspect-based customer feedback analysis, with inference executed through a Kaggle GPU environment.
+
+## 3.1. High-level System Architecture
 
 ```mermaid
 flowchart TB
-    subgraph DS["DATA SOURCES"]
+    subgraph SOURCE["DATA SOURCES"]
         A["Application Tracking Events"]
-        B["App Store Reviews"]
-        C["Google Play Reviews"]
+        B["Google Play Reviews"]
+        C["App Store Reviews"]
+        D["Future Social Sources"]
     end
 
-    subgraph DE["DATA STORAGE & ENGINEERING"]
-        D["PostgreSQL"]
-        E["Raw Tracking Events"]
-        F["Social Listening Data"]
-        G["SQL Transformation & Aggregation"]
+    subgraph INGESTION["DATA INGESTION"]
+        E["Python Tracking / Data Loaders"]
+        F["Python Review Crawlers"]
+        G["FastAPI Worker"]
     end
 
-    subgraph AN["ANALYTICS LAYER"]
-        H["Customer Journey Analytics"]
-        I["Social Listening Analytics"]
+    subgraph STORAGE["POSTGRESQL DATA PLATFORM"]
+        H["RAW"]
+        I["PROCESSED"]
+        J["ANALYTICS"]
+        H --> I --> J
+    end
+
+    subgraph NLP["NLP PROCESSING"]
+        K["Text Preprocessing"]
+        L["Sentiment Classification"]
+        M["Qwen2.5-7B-Instruct ABSA"]
     end
 
     subgraph BI["BUSINESS INTELLIGENCE"]
-        J["Metabase"]
-        K["Executive Overview"]
-        L["Search Journey"]
-        M["Trip Journey"]
-        N["Payment Journey"]
-        O["Social Listening Overview"]
+        N["Metabase"]
+        O["Product Analytics"]
+        P["Social Listening"]
     end
 
-    A --> D
-    B --> D
-    C --> D
+    subgraph AI["AI DECISION INTELLIGENCE"]
+        Q["n8n Orchestration"]
+        R["AI Analyst - Gemini"]
+        S["Daily Intelligence Report"]
+        T["Anomaly Alert Report"]
+        U["Telegram Delivery"]
+    end
 
-    D --> E
-    D --> F
+    A --> E
+    B --> F
+    C --> F
+    D -.-> F
+
     E --> G
     F --> G
-
     G --> H
-    G --> I
 
-    H --> J
-    I --> J
+    I --> K --> L --> M --> I
 
-    J --> K
-    J --> L
-    J --> M
     J --> N
-    J --> O
+    N --> O
+    N --> P
 
-    style D fill:#336791,color:#fff
-    style J fill:#509EE3,color:#fff
+    J --> Q
+    G --> Q
+    Q --> R
+    R --> S
+    R --> T
+    S --> U
+    T --> U
+
+    style H fill:#336791,color:#fff
+    style I fill:#336791,color:#fff
+    style J fill:#336791,color:#fff
+    style G fill:#009688,color:#fff
+    style N fill:#509EE3,color:#fff
+    style R fill:#8B75C9,color:#fff
 ```
 
-### Core Architecture Components
+*The diagram illustrates the overall architecture and intended integrations. Some AI reporting and cross-source intelligence components remain under development.*
 
-| Layer | Technology | Responsibility |
+## 3.2. Architectural Components
+
+| Component | Technology | Responsibility |
 |---|---|---|
-| Data Sources | Tracking Events, App Reviews | Raw behavioral and customer feedback data |
-| Data Storage | PostgreSQL | Centralized relational data storage |
-| Data Engineering | SQL | Data profiling, transformation, aggregation, KPI calculation |
-| Analytics | SQL-based Analytics | Funnel analysis, conversion metrics, sentiment and aspect analysis |
-| Visualization | Metabase | Interactive dashboards and analytical reporting |
-| Infrastructure | Docker Compose | Containerized service deployment |
+| Data Collection | Python | Tracking data loading and review crawling |
+| Data Processing | Python, NLP | Normalization, preprocessing, sentiment, ABSA |
+| API Layer | FastAPI | Exposing backend worker endpoints |
+| Data Storage | PostgreSQL | Centralized raw, processed, and analytical data |
+| GPU Inference | Kaggle GPU / T4 | Qwen2.5-7B-Instruct inference |
+| Workflow Orchestration | n8n | Scheduling, execution, and workflow coordination |
+| Business Intelligence | Metabase | Dashboarding and analytical exploration |
+| AI Intelligence | Gemini API | Business insight interpretation and report generation |
+| Infrastructure | Docker Compose | Containerized service management |
+| Notification | Telegram | Intended automated report and alert delivery |
 
 ---
 
-# 4. Data Engineering & Database Design
+# 4. Data Engineering & Database Architecture
 
-The data engineering layer establishes the foundation for all downstream analytical activities.
+The data engineering layer provides the foundation for the entire platform.
 
-Instead of performing business calculations directly on raw event records, the project uses PostgreSQL as a centralized data environment to support structured querying, data profiling, and analytical transformations.
+Rather than mixing raw records with business calculations, the project adopts a layered data architecture that separates data ingestion, processing, and analytical consumption.
 
-## 4.1. Database Infrastructure
+## 4.1. PostgreSQL Infrastructure
 
-The project uses PostgreSQL as the primary relational database.
+PostgreSQL serves as the centralized relational database for both Product Analytics and Social Listening.
 
-The tracking dataset is stored in the `raw` schema, with the primary event table:
+The project uses PostgreSQL to support:
+
+- Structured event storage.
+- Review data persistence.
+- SQL-based analytical transformations.
+- JSON attribute extraction.
+- Deduplication and incremental processing.
+- Analytical queries for downstream AI and BI applications.
+
+The database separates data according to processing stages.
+
+## 4.2. Raw → Processed → Analytics Architecture
+
+```text
+                 DATA SOURCES
+                      |
+          +-----------+-----------+
+          |                       |
+    Tracking Events          Social Reviews
+          |                       |
+          +-----------+-----------+
+                      |
+                      v
+               RAW SCHEMA
+          Original ingested records
+                      |
+                      v
+             PROCESSED SCHEMA
+       Normalization and NLP processing
+                      |
+                      v
+             ANALYTICS SCHEMA
+        Aggregated business metrics
+                      |
+          +-----------+-----------+
+          |                       |
+          v                       v
+       METABASE               AI ANALYST
+     Dashboards              Gemini / n8n
+                                  |
+                                  v
+                         Automated Reports
+```
+
+### Raw Layer
+
+The Raw layer stores source-level data before analytical processing.
+
+Examples include:
+
+- Application tracking events.
+- Original App Store reviews.
+- Original Google Play reviews.
+- Ingestion metadata and processing identifiers.
+
+The primary tracking table includes:
 
 ```sql
 raw.tracking_events
 ```
 
-The database supports analytical queries involving:
+### Processed Layer
 
-- Event-level aggregation
-- Device-level analysis
-- Order-level analysis
-- Timestamp-based filtering
-- JSON attribute extraction
-- Behavioral sequence analysis
+The Processed layer stores cleaned and transformed datasets.
 
-### Initial Data Profiling
+For social listening, the implemented processing architecture includes:
 
-Before developing analytical metrics, the dataset is profiled to understand its volume, temporal coverage, uniqueness, and data completeness.
+```text
+processed.social_posts
+processed.social_post_absa
+processed.social_post_aspects
+```
 
-Example SQL queries:
+These tables support the separation of original review records, ABSA processing results, and aspect-level information.
 
-**Total Events**
+The intended processing operations include:
+
+- Vietnamese text normalization.
+- Text preprocessing.
+- Sentiment classification.
+- Aspect extraction.
+- Aspect-level sentiment classification.
+- Evidence extraction.
+- Duplicate prevention.
+
+### Analytics Layer
+
+The Analytics layer is intended to expose business-oriented datasets and aggregated metrics for dashboards and AI analysis.
+
+Its analytical responsibilities include:
+
+- Booking funnel metrics.
+- Search and trip selection metrics.
+- Payment performance.
+- Route-level analytics.
+- Customer sentiment distribution.
+- Aspect-level negative mentions.
+- Customer experience monitoring.
+
+The exact set of materialized views and analytical tables should follow the repository's actual SQL implementation.
+
+## 4.3. Data Quality & Deduplication
+
+Data quality is important because application events and customer reviews may contain missing identifiers, duplicated records, or inconsistent attributes.
+
+The processing architecture incorporates:
+
+- Missing identifier validation.
+- Review identifier validation.
+- Batch and processing metadata validation.
+- Duplicate protection.
+- Aspect and sentiment validation.
+- Evidence validation.
+- Incremental processing.
+
+The social review pipeline uses duplicate protection to avoid reprocessing existing records unnecessarily.
+
+A previously tested incremental processing run handled 210 raw reviews and produced 210 processed records. Re-running the same processing operation resulted in zero additional new records.
+
+## 4.4. SQL-based Data Transformation
+
+SQL is the primary language for analytical aggregation and business metric generation.
+
+Example: Total event volume.
 
 ```sql
 SELECT COUNT(*) AS total_events
 FROM raw.tracking_events;
 ```
 
-**Temporal Coverage**
+Example: Temporal coverage.
 
 ```sql
 SELECT
@@ -305,21 +477,21 @@ SELECT
 FROM raw.tracking_events;
 ```
 
-**Unique Devices**
+Example: Unique devices.
 
 ```sql
 SELECT COUNT(DISTINCT device_id) AS unique_devices
 FROM raw.tracking_events;
 ```
 
-**Unique Orders**
+Example: Unique orders.
 
 ```sql
 SELECT COUNT(DISTINCT order_id) AS unique_orders
 FROM raw.tracking_events;
 ```
 
-**Missing Device Identifiers**
+Example: Missing device identifiers.
 
 ```sql
 SELECT
@@ -336,57 +508,15 @@ SELECT
 FROM raw.tracking_events;
 ```
 
-These profiling queries establish baseline data quality metrics before downstream analysis.
-
-## 4.2. Event Data Transformation
-
-Raw tracking events contain multiple event types representing different stages of the booking journey.
-
-To support analytical reporting, events need to be interpreted according to their business meaning.
-
-The transformation process focuses on:
-
-- Event classification based on `event_name`.
-- Temporal analysis using `event_time`.
-- Device-level behavioral aggregation using `device_id`.
-- Order-level aggregation using booking identifiers.
-- Extraction of relevant attributes from JSON fields.
-- Aggregation of event counts and distinct sessions.
-- Calculation of conversion and operational performance metrics.
-
-## 4.3. JSON Data Processing
-
-One important technical characteristic of the tracking dataset is the presence of semi-structured JSON attributes.
-
-PostgreSQL JSON operators can be used to extract nested attributes and transform them into analytical dimensions.
-
-For example:
-
-```sql
-SELECT
-    event_time,
-    event_name,
-    product_trip
-FROM raw.tracking_events;
-```
-
-JSON extraction can then be applied depending on the actual nested structure:
-
-```sql
-SELECT
-    product_trip ->> 'key' AS extracted_value
-FROM raw.tracking_events;
-```
-
-This approach allows the analytical layer to retain the flexibility of semi-structured event data while supporting relational aggregations.
+The resulting analytical metrics are used by Metabase and are intended to provide structured context for the AI Analyst.
 
 ---
 
-# 5. Customer Journey Analytics
+# 5. Product Analytics
 
-The Customer Journey Analytics layer transforms raw tracking events into meaningful behavioral metrics that describe how users interact with Vexere's booking application.
+The Product Analytics module reconstructs the train booking journey using application tracking events.
 
-Rather than treating every event independently, the analysis organizes user interactions into distinct journey stages.
+Instead of analyzing individual events in isolation, the project organizes user interactions into distinct journey stages to understand conversion behavior and potential friction points.
 
 The analytical solution consists of four Metabase dashboards.
 
@@ -394,7 +524,7 @@ The analytical solution consists of four Metabase dashboards.
 
 ![Executive Overview](docs/images/executive-overview.png)
 
-The Executive Overview dashboard consolidates the most important behavioral and transactional metrics into a single monitoring interface.
+The Executive Overview dashboard consolidates key behavioral and transactional metrics into a single monitoring interface.
 
 ### Key Performance Indicators
 
@@ -412,24 +542,22 @@ The Executive Overview dashboard consolidates the most important behavioral and 
 
 **Daily Order Performance**
 
-Monitors daily order volume and successful orders, providing visibility into changes in transaction activity over time.
+Monitors daily order volume and successful orders, providing visibility into transaction activity over time.
 
 **Core Booking Funnel**
 
-Visualizes the progression of users through the main booking stages:
+Visualizes the progression through four main booking stages:
 
 1. Search
 2. Trip Selection
 3. Seat Selection
 4. Information Fill
 
-The funnel highlights conversion rates and potential drop-off points between consecutive stages.
-
 **Payment Event Coverage by Order**
 
-Compares the number of orders associated with different payment events, helping identify differences between payment method selection, checkout, payment result, and successful payment.
+Compares order counts across payment stages to identify differences in tracking coverage.
 
-This dashboard serves as the primary entry point for understanding overall booking performance.
+This dashboard serves as the primary entry point for monitoring overall booking performance.
 
 ---
 
@@ -437,9 +565,7 @@ This dashboard serves as the primary entry point for understanding overall booki
 
 ![Search Journey](docs/images/search-journey.png)
 
-The Search Journey dashboard focuses on user behavior during the initial stage of the booking process.
-
-It evaluates search demand, route preferences, conversion into trip selection, and interactions with application search features.
+The Search Journey dashboard examines user behavior during the initial booking stage.
 
 ### Key Performance Indicators
 
@@ -456,25 +582,25 @@ It evaluates search demand, route preferences, conversion into trip selection, a
 
 **Daily Search Volume**
 
-Tracks daily search sessions to identify changes in search demand and behavioral trends.
+Tracks daily search sessions to identify demand patterns and changes in user activity.
 
 **Top Search Routes**
 
-Ranks the most frequently searched routes, helping identify popular travel corridors and user demand patterns.
+Ranks popular routes based on search volume.
 
 **Customer Journey Funnel**
 
-Measures conversion across the major booking stages, including Search, Trip Selection, Seat Selection, and Information Fill.
+Measures conversion across Search, Trip Selection, Seat Selection, and Information Fill.
 
 **Time to First Trip Selection**
 
-Analyzes the time required for users to progress from searching to selecting their first trip.
+Analyzes how long users take to select their first trip after searching.
 
 **Filter & Sort Feature Usage**
 
-Measures how frequently users interact with filtering and sorting functionality.
+Measures interactions with filtering and sorting functionality.
 
-This dashboard helps evaluate search experience efficiency and understand how users navigate the application's discovery process.
+This dashboard helps evaluate search experience efficiency and user navigation behavior.
 
 ---
 
@@ -482,9 +608,7 @@ This dashboard helps evaluate search experience efficiency and understand how us
 
 ![Trip Journey](docs/images/trip-journey.png)
 
-The Trip Journey dashboard examines user interactions after search results have been displayed.
-
-The analysis focuses on selected routes, train seat availability, ticket pricing, and travel preferences.
+The Trip Journey dashboard analyzes user interactions after search results are displayed.
 
 ### Key Performance Indicators
 
@@ -501,23 +625,19 @@ The analysis focuses on selected routes, train seat availability, ticket pricing
 
 **Daily Trip Selection**
 
-Monitors daily trip selection events and unique sessions, providing insights into changes in booking consideration activity.
+Tracks daily trip selection events and unique sessions.
 
 **Seat Availability by Type**
 
-Compares seat availability across different seat categories:
-
-- NGM
-- NAC
-- NAM
+Compares seat availability across NGM, NAC, and NAM categories.
 
 **Top Selected Routes**
 
-Identifies routes receiving the highest number of trip selection events.
+Ranks the most frequently selected routes.
 
 **Average Ticket Price by Route**
 
-Compares average ticket prices across routes to understand pricing differences between travel corridors.
+Compares ticket prices across travel corridors.
 
 **Departure Time Distribution**
 
@@ -525,9 +645,7 @@ Analyzes the distribution of selected trips by departure hour.
 
 **Travel Duration Distribution**
 
-Groups train journeys into duration categories to understand customer preferences regarding travel time.
-
-This dashboard provides a deeper understanding of user preferences after entering the trip selection stage.
+Groups journeys by travel duration to understand customer preferences.
 
 ---
 
@@ -535,9 +653,7 @@ This dashboard provides a deeper understanding of user preferences after enterin
 
 ![Payment Journey](docs/images/payment-journey.png)
 
-The Payment Journey dashboard focuses on the final stages of the booking process, from payment method selection to checkout and transaction results.
-
-The analysis aims to identify payment tracking gaps, monitor transaction outcomes, and evaluate successful booking performance.
+The Payment Journey dashboard evaluates the final stages of the booking process.
 
 ### Key Performance Indicators
 
@@ -555,50 +671,200 @@ The analysis aims to identify payment tracking gaps, monitor transaction outcome
 
 **Daily Payment Performance**
 
-Tracks daily payment result activity and successful orders to monitor transaction performance over time.
+Tracks daily payment results and successful orders.
 
 **Payment Event Coverage**
 
-Compares order counts across different payment events:
-
-- Payment Method Selected
-- Checkout
-- Payment Result
-- Successful Payment
-- Server Cancel
+Compares payment method selection, checkout, payment result, successful payment, and server cancellation events.
 
 **Weekly Successful Order Rate**
 
-Evaluates changes in successful order rates across weekly reporting periods.
+Evaluates changes in successful booking rates over time.
 
 **Checkout by Hour**
 
-Analyzes checkout activity by hour of day to identify temporal patterns in transaction behavior.
+Identifies temporal patterns in checkout activity.
 
 **Payment Tracking Gaps**
 
-Highlights differences between payment stages, including:
+Highlights discrepancies between:
 
-- No Payment Progress Recorded
-- Payment Method without Checkout
-- Checkout without Payment Result
-- Unknown Payment Result
+- No Payment Progress Recorded.
+- Payment Method without Checkout.
+- Checkout without Payment Result.
+- Unknown Payment Result.
 
-This dashboard helps distinguish between booking funnel abandonment and potential gaps in payment event tracking.
+This dashboard supports both payment performance monitoring and tracking consistency investigation.
 
 ---
 
-# 6. Social Listening Analytics
+# 6. Social Listening & NLP Analytics
+
+The Social Listening module transforms unstructured customer reviews into structured analytical information.
+
+The pipeline combines Python-based crawling, text preprocessing, sentiment classification, and Aspect-Based Sentiment Analysis.
+
+Its primary objective is to understand not only whether customers are satisfied or dissatisfied, but also which specific aspects of the application contribute to their experiences.
+
+## 6.1. Data Collection & Crawling
+
+Python crawlers are responsible for retrieving customer reviews from external platforms.
+
+### Implemented Crawlers
+
+```text
+crawler_google_play.py
+crawler_app_store.py
+```
+
+The crawlers collect review information and pass it to the data loading layer.
+
+The ingestion process is designed to support incremental collection and prevent duplicate review records.
+
+### Additional Processing Utilities
+
+The project includes supporting scripts for data loading and processing:
+
+```text
+normalize_vietnamese.py
+predict_real_reviews.py
+load_absa_to_db.py
+import_absa_results.py
+run_absa_pipeline.py
+```
+
+These utilities support Vietnamese text normalization, review processing, ABSA integration, and database loading.
+
+## 6.2. Text Preprocessing
+
+Raw customer reviews often contain inconsistent formatting, emojis, informal expressions, and Vietnamese-specific linguistic characteristics.
+
+The preprocessing pipeline standardizes review content before analytical processing.
+
+The processing stages include:
+
+1. Text cleaning.
+2. Vietnamese text normalization.
+3. Handling special characters and formatting.
+4. Review validation.
+5. Preparation for sentiment and aspect-level analysis.
+
+Vietnamese text normalization is particularly important because variations in spelling and informal expressions can affect downstream classification quality.
+
+## 6.3. Sentiment Analysis
+
+The sentiment analysis layer classifies customer feedback into sentiment categories.
+
+The current analytical environment uses sentiment classification to support:
+
+- Positive review identification.
+- Negative review identification.
+- Neutral or other feedback identification.
+- Sentiment distribution analysis.
+- Customer experience monitoring.
+
+The resulting classifications are used in Metabase to compare sentiment across platforms and customer experience aspects.
+
+## 6.4. Aspect-Based Sentiment Analysis (ABSA)
+
+Traditional sentiment analysis assigns a general sentiment to an entire review.
+
+However, a customer may express both positive and negative opinions about different aspects of the same application.
+
+For example, a review may describe a convenient search experience while complaining about payment failures.
+
+To capture these differences, the project incorporates **Aspect-Based Sentiment Analysis (ABSA)**.
+
+### Model Architecture
+
+The project uses:
+
+**Qwen2.5-7B-Instruct**
+
+ABSA inference is executed through a Kaggle GPU environment using a T4 accelerator.
+
+The model is used to analyze customer reviews and extract structured information, including:
+
+- Mentioned aspects.
+- Aspect-level sentiment.
+- Supporting evidence from review content.
+
+### ABSA Processing Architecture
+
+```text
+Raw Customer Reviews
+        |
+        v
+Text Normalization
+        |
+        v
+Review Validation
+        |
+        v
+Prepare Inference Batch
+        |
+        v
+Kaggle GPU Environment
+        |
+        v
+Qwen2.5-7B-Instruct
+        |
+        v
+ABSA Inference
+        |
+        v
+Structured JSON Output
+        |
+        v
+Validation & Deduplication
+        |
+        v
+PostgreSQL Integration
+        |
+        v
+Aspect-level Analytics
+```
+
+### ABSA Database Integration
+
+The database integration layer uses dedicated tables:
+
+```text
+processed.social_posts
+processed.social_post_absa
+processed.social_post_aspects
+```
+
+The import utility:
+
+```text
+import_absa_results.py
+```
+
+is designed to validate inference results before database insertion.
+
+Validation includes:
+
+- Batch identifier validation.
+- Post identifier validation.
+- Aspect validation.
+- Sentiment validation.
+- Evidence validation.
+- Duplicate protection.
+
+Database insertion uses transaction-based processing to maintain consistency across ABSA and aspect-level records.
+
+The pipeline is designed to support structured JSON output and subsequent SQL-based analytical aggregation.
+
+*Implementation status: Qwen2.5-7B-Instruct inference has been tested successfully in the Kaggle environment. The complete automated return and database import integration is still being finalized.*
+
+## 6.5. Customer Experience Monitoring
 
 ![Social Listening Overview](docs/images/social-listening-overview.png)
 
-While behavioral analytics explains how customers interact with the application, social listening provides additional context about their actual experiences and perceptions.
+The Social Listening dashboard consolidates customer feedback into several analytical dimensions.
 
-This analytical module processes customer reviews from App Store and Google Play, organizing them into structured dimensions for monitoring customer satisfaction and identifying recurring issues.
-
-## 6.1. Review Analytics
-
-The dashboard provides a centralized overview of customer reviews through four key indicators.
+### Key Performance Indicators
 
 | KPI | Value |
 |---|---:|
@@ -607,17 +873,7 @@ The dashboard provides a centralized overview of customer reviews through four k
 | Negative Aspect Mentions | 120 |
 | Pending Reviews | 5 |
 
-These indicators provide an initial assessment of customer feedback volume, overall rating, negative experience mentions, and review processing status.
-
-## 6.2. Sentiment Distribution
-
-Sentiment analysis categorizes customer feedback into three primary groups:
-
-- Negative
-- Positive
-- Other
-
-The current dashboard reports the following sentiment distribution:
+### Sentiment Distribution
 
 | Sentiment | Share |
 |---|---:|
@@ -625,49 +881,28 @@ The current dashboard reports the following sentiment distribution:
 | Positive | 38.07% |
 | Other | 1.02% |
 
-The distribution highlights the proportion of positive and negative customer feedback, allowing further investigation into customer dissatisfaction.
+### Rating Distribution by Platform
 
-## 6.3. Rating Distribution by Platform
+Compares App Store and Google Play ratings across three groups:
 
-Customer ratings are compared between App Store and Google Play.
+- High: 4–5 stars.
+- Neutral: 3 stars.
+- Low: 1–2 stars.
 
-The analysis groups reviews into three rating categories:
+### Aspect Sentiment Analysis
 
-- High: 4–5 stars
-- Neutral: 3 stars
-- Low: 1–2 stars
+Analyzes customer sentiment across eight experience dimensions:
 
-This comparison helps identify differences in customer satisfaction between distribution platforms.
+- App Usability.
+- Booking & Search.
+- Customer Support.
+- Payment.
+- Pricing & Promotion.
+- Refund & Cancellation.
+- Service Quality.
+- Trip & Ticket Information.
 
-## 6.4. Aspect Sentiment Analysis
-
-Instead of evaluating reviews only through their overall sentiment, the dashboard examines customer sentiment across specific experience aspects.
-
-The analyzed categories include:
-
-- App Usability
-- Booking & Search
-- Customer Support
-- Payment
-- Pricing & Promotion
-- Refund & Cancellation
-- Service Quality
-- Trip & Ticket Information
-
-Each aspect is further segmented into sentiment categories:
-
-- Negative
-- Positive
-- Neutral
-- Mixed
-
-This structure enables more granular investigation of customer experience issues.
-
-## 6.5. Top Negative Aspects
-
-The dashboard ranks experience categories according to the number of negative mentions.
-
-The current analysis highlights the following areas:
+### Top Negative Aspects
 
 | Aspect | Negative Mentions |
 |---|---:|
@@ -680,211 +915,618 @@ The current analysis highlights the following areas:
 | Booking & Search | 8 |
 | Pricing & Promotion | 7 |
 
-This ranking helps prioritize customer experience issues based on the frequency of negative mentions.
+### Negative Review Details
 
-## 6.6. Negative Review Details
+The dashboard also provides review-level information containing:
 
-The dashboard also provides a detailed review-level table containing:
+- Platform.
+- Rating.
+- Aspect.
+- Sentiment.
+- Original review content.
 
-- Platform
-- Rating
-- Aspect
-- Sentiment
-- Review Content
-
-This enables users to move from aggregated metrics to individual customer comments, supporting deeper investigation of specific complaints and customer pain points.
-
-By combining sentiment distribution, aspect-level analysis, and review-level details, the social listening module provides a structured approach to monitoring customer feedback.
+This allows analysts to investigate individual customer complaints instead of relying exclusively on aggregated metrics.
 
 ---
 
-# 7. Key Analytical Findings
+# 7. Workflow Automation & Orchestration
 
-### Finding 1: Significant Drop-off Occurs During the Booking Journey
+The workflow automation layer coordinates the execution of data collection, loading, processing, and downstream analytical operations.
 
-The Search Journey dashboard records 148,888 search sessions, while only 41,964 sessions progress to trip selection, representing a Search → Trip conversion rate of 28.18%.
+The project uses n8n as its workflow orchestration platform and FastAPI as the backend interface for Python processing tasks.
 
-Further conversion declines occur at subsequent stages, with 8,125 seat selection sessions and 3,085 information fill sessions.
+This separation allows Python to handle data-intensive operations while n8n manages scheduling, execution order, and workflow coordination.
 
-This highlights the importance of examining user behavior beyond search activity and identifying potential friction throughout the booking funnel.
+## 7.1. FastAPI Worker
 
-### Finding 2: Payment Events Reveal Potential Tracking Gaps
+The FastAPI Worker acts as an API layer between n8n and Python-based data processing scripts.
 
-The Payment Journey dashboard shows differences between payment method selection, checkout, and payment result events.
+Instead of implementing crawling and NLP operations directly inside n8n, the workflow sends HTTP requests to the worker, which executes the corresponding Python functions.
 
-For example, 3,802 orders have payment method selection events, compared with 1,748 orders with checkout events and 2,567 orders with payment result events.
+### Worker Responsibilities
 
-These differences highlight the importance of analyzing event coverage and validating tracking consistency across transaction stages.
+- Trigger Google Play review crawling.
+- Trigger App Store review crawling.
+- Load collected reviews into PostgreSQL.
+- Execute preprocessing operations.
+- Coordinate ABSA processing.
+- Expose backend processing endpoints.
 
-### Finding 3: Booking Performance Varies Across Routes and Travel Preferences
+### API Endpoints
 
-The Trip Journey dashboard identifies 902 unique routes and an average ticket price of 779,941 VND.
-
-Differences in route popularity, departure times, seat availability, and travel duration provide useful information for understanding customer travel preferences.
-
-### Finding 4: Customer Dissatisfaction Is Concentrated in Specific Experience Areas
-
-The Social Listening dashboard records 120 negative aspect mentions.
-
-Customer Support, Service Quality, and Refund & Cancellation represent the three highest-ranked negative aspects.
-
-These categories should receive further investigation to understand the underlying reasons behind customer dissatisfaction.
-
-### Finding 5: Behavioral Analytics and Social Listening Provide Complementary Perspectives
-
-Behavioral analytics identifies where users experience friction throughout the booking journey, while social listening provides direct feedback about their experiences.
-
-Combining these two analytical domains creates a more comprehensive view of customer experience than relying on either behavioral metrics or customer reviews independently.
-
----
-
-# 8. Technology Stack & Deployment
-
-## 8.1. Technology Stack
-
-| Technology | Purpose | Implementation |
+| Method | Endpoint | Responsibility |
 |---|---|---|
-| PostgreSQL | Database Management | Relational data storage, analytical queries, JSON processing |
-| SQL | Data Engineering & Analytics | Data profiling, aggregation, funnel analysis, KPI calculation |
-| Metabase | Business Intelligence | Interactive dashboards, visualization, analytical reporting |
-| Docker | Containerization | Isolated service environments |
-| Docker Compose | Infrastructure Orchestration | Multi-container application deployment |
-| n8n | Workflow Automation Infrastructure | Workflow orchestration environment |
+| POST | `/crawl/google-play` | Collect Google Play reviews |
+| POST | `/crawl/app-store` | Collect App Store reviews |
+| POST | `/load/google-play` | Load Google Play data |
+| POST | `/load/app-store` | Load App Store data |
+| POST | `/process` | Execute review processing |
 
-### Technology Highlights
+The worker runs as a local Windows-hosted service and is accessed by n8n through HTTP requests.
 
-**PostgreSQL**
+The project workspace is organized around:
 
-Used as the central database for storing and querying behavioral tracking data and structured analytical datasets.
+```text
+C:\Users\minhn\vexere-analytics
+```
 
-**SQL**
+## 7.2. n8n Workflow Orchestration
 
-Serves as the primary analytical language for event aggregation, behavioral analysis, conversion calculations, and KPI generation.
+n8n is used to coordinate the data pipeline through scheduled execution and HTTP-based communication with the FastAPI Worker.
 
-**Metabase**
+### Social Listening Workflow
 
-Provides a self-service business intelligence environment where analytical queries are transformed into interactive dashboards.
+The current automated ingestion workflow follows this sequence:
 
-**Docker Compose**
+```text
+             Schedule Trigger
+                    |
+                    v
+          Crawl Google Play Reviews
+                    |
+                    v
+           Crawl App Store Reviews
+                    |
+                    v
+            Load Review Data
+                    |
+                    v
+          Normalize & Preprocess
+                    |
+                    v
+          Store Processed Records
+                    |
+                    v
+             PostgreSQL
+```
 
-Simplifies local infrastructure deployment by managing the database, visualization platform, and workflow automation service through a unified configuration.
+### Scheduled Execution
 
-## 8.2. Docker Infrastructure
+The configured social ingestion workflow is scheduled to execute daily at:
 
-The local analytics environment is organized into three main services.
+**02:00 AM – Asia/Ho_Chi_Minh (UTC+7)**
+
+The schedule supports recurring data collection and processing without requiring manual execution.
+
+### Workflow Design Principles
+
+**Separation of Concerns**
+
+n8n handles orchestration, while Python handles crawling and data processing.
+
+**Incremental Processing**
+
+New records are processed without unnecessarily duplicating previously stored reviews.
+
+**API-based Integration**
+
+HTTP requests connect workflow nodes with the FastAPI Worker.
+
+**Extensibility**
+
+Additional data sources and processing stages can be integrated without redesigning the entire architecture.
+
+## 7.3. AI Processing Orchestration
+
+The broader workflow architecture also includes GPU-based ABSA inference.
+
+Because Qwen2.5-7B-Instruct inference is executed in a Kaggle GPU environment, the workflow requires coordination between the local processing environment and the remote inference environment.
+
+The intended sequence is:
+
+```text
+PostgreSQL Processed Reviews
+           |
+           v
+      Prepare Batch
+           |
+           v
+     Kaggle Upload
+           |
+           v
+ Qwen2.5-7B-Instruct
+           |
+           v
+   ABSA JSON Output
+           |
+           v
+  Local Result Retrieval
+           |
+           v
+  Validation & Import
+           |
+           v
+       PostgreSQL
+```
+
+This architecture separates large-model inference from the local application environment while retaining PostgreSQL as the centralized analytical storage layer.
+
+---
+
+# 8. AI-powered Decision Intelligence
+
+The AI Decision Intelligence layer is designed to extend the platform beyond traditional dashboard-based reporting.
+
+Instead of requiring analysts to manually inspect multiple dashboards and interpret individual metrics, the system introduces an AI-powered analytical assistant capable of retrieving structured information, interpreting analytical results, and generating business-oriented insights.
+
+The intended architecture combines:
+
+- PostgreSQL as the analytical data source.
+- FastAPI as the backend execution layer.
+- n8n as the orchestration engine.
+- Gemini API as the reasoning and report-generation model.
+
+## 8.1. AI Analyst Architecture
+
+The AI Analyst is designed as a central intelligence layer connecting Product Analytics and Social Listening.
+
+Its purpose is to support natural-language interaction with business data and provide contextual explanations beyond static dashboard metrics.
+
+### Target Architecture
+
+```mermaid
+flowchart TB
+    U["Business User"] --> A["AI Analyst Interface"]
+
+    A --> B["FastAPI Analyst Service"]
+
+    B --> C["Query & Analysis Tools"]
+
+    C --> D["Product Analytics"]
+    C --> E["Social Listening"]
+    C --> F["Data Quality"]
+    C --> G["Cross-source Analysis"]
+    C --> H["Reporting"]
+
+    D --> P["PostgreSQL"]
+    E --> P
+    F --> P
+    G --> P
+
+    P --> C
+
+    C --> I["Gemini API"]
+    I --> J["Business Interpretation"]
+    J --> K["Insights & Recommendations"]
+
+    K --> L["Report Generation"]
+    L --> M["n8n"]
+    M --> N["Telegram"]
+
+    style I fill:#8B75C9,color:#fff
+    style P fill:#336791,color:#fff
+    style M fill:#EA4B71,color:#fff
+```
+
+*This represents the target AI Analyst architecture, not a claim that all tools and interactive agent capabilities are already deployed.*
+
+## 8.2. Analytical Tool Integration
+
+The intended AI Analyst capabilities are organized into five analytical tool groups.
+
+| Tool Group | Responsibility |
+|---|---|
+| Product Analytics | Retrieve booking funnel, search, trip, and payment metrics |
+| Social Listening | Retrieve sentiment, ratings, aspects, and customer complaints |
+| Cross-source Analysis | Connect behavioral trends with customer feedback |
+| Data Quality | Investigate missing data, tracking inconsistencies, and abnormal records |
+| Reporting | Generate structured summaries, insights, and recommendations |
+
+These tools are designed to provide the AI model with relevant analytical context rather than relying exclusively on ungrounded language-model knowledge.
+
+## 8.3. Cross-source Intelligence
+
+One of the key objectives of the AI Analyst is to combine behavioral metrics with customer feedback.
+
+For example:
+
+**Scenario 1: Booking Conversion Investigation**
+
+The analyst can investigate declining Search → Trip Selection conversion and retrieve relevant customer feedback related to search usability, route information, and application performance.
+
+**Scenario 2: Payment Experience Investigation**
+
+The analyst can compare payment tracking metrics with negative customer reviews related to payment failures, transaction status, and refund issues.
+
+**Scenario 3: Customer Support Investigation**
+
+The analyst can identify frequently mentioned customer support complaints and compare them with changes in booking activity or service-related metrics.
+
+**Scenario 4: Product Experience Monitoring**
+
+The analyst can combine application ratings, sentiment distribution, and aspect-level complaints to identify areas requiring product improvements.
+
+These scenarios illustrate the intended use of cross-source analytical intelligence.
+
+## 8.4. AI-generated Business Insights
+
+The AI layer uses Gemini to interpret structured analytical information and produce business-oriented explanations.
+
+The intended output structure includes:
+
+- Executive Summary.
+- Key Performance Indicators.
+- Significant Changes.
+- Detected Issues.
+- Supporting Analytical Evidence.
+- Business Implications.
+- Recommended Actions.
+
+The goal is to transform technical metrics into concise, understandable insights that can support management decision-making.
+
+---
+
+# 9. Automated Reporting & Anomaly Detection
+
+The reporting layer is designed to transform analytical results into automatically generated business reports.
+
+Instead of requiring users to access multiple dashboards and manually prepare summaries, the system aims to retrieve relevant metrics, identify significant changes, and generate structured reports for stakeholders.
+
+Two primary report types are defined.
+
+## 9.1. Daily Intelligence Report
+
+The Daily Intelligence Report is designed to provide a consolidated overview of the latest business performance.
+
+### Reporting Scope
+
+**Product Analytics**
+
+- Search volume and conversion performance.
+- Trip selection activity.
+- Booking funnel progression.
+- Payment performance.
+- Successful order rate.
+- Significant changes in behavioral metrics.
+
+**Social Listening**
+
+- New customer review volume.
+- Average rating.
+- Positive and negative sentiment distribution.
+- Top negative experience aspects.
+- Emerging customer complaints.
+
+**AI-generated Insights**
+
+- Executive Summary.
+- Key Performance Highlights.
+- Cross-source Findings.
+- Business Implications.
+- Recommended Actions.
+
+### Target Workflow
+
+```text
+        Daily Schedule
+               |
+               v
+      Retrieve PostgreSQL Data
+               |
+               v
+      Aggregate Analytical KPIs
+               |
+               v
+       Prepare AI Context
+               |
+               v
+          Gemini API
+               |
+               v
+      Generate Daily Report
+               |
+               v
+          Format Output
+               |
+               v
+         n8n Delivery
+               |
+               v
+            Telegram
+```
+
+The intended reporting schedule is:
+
+**08:00 AM – Asia/Ho_Chi_Minh (UTC+7)**
+
+## 9.2. Anomaly Alert Report
+
+The Anomaly Alert Report is designed to identify unusual changes in key analytical metrics and notify stakeholders when predefined conditions are triggered.
+
+Unlike the daily report, which provides a broad overview, the anomaly report focuses on potentially important deviations requiring further investigation.
+
+### Target Monitoring Dimensions
+
+| Category | Monitoring Metrics |
+|---|---|
+| Product Analytics | Search volume, funnel conversion, successful order rate |
+| Payment | Payment event coverage, payment results, server cancellations |
+| Social Listening | Negative review volume, average rating |
+| Customer Experience | Negative aspect mentions, sentiment distribution |
+| Data Quality | Missing identifiers, unexpected event patterns, processing failures |
+
+### Anomaly Detection Workflow
+
+```text
+       Pipeline Execution
+               |
+               v
+      Retrieve Latest Metrics
+               |
+               v
+       Calculate KPI Changes
+               |
+               v
+      Evaluate Alert Conditions
+               |
+               v
+       Anomaly Detected?
+               |
+          +----+----+
+          |         |
+         No        Yes
+          |         |
+          v         v
+       Continue  Prepare Alert
+                    |
+                    v
+                 Gemini API
+                    |
+                    v
+             Generate Explanation
+                    |
+                    v
+                 n8n
+                    |
+                    v
+                 Telegram
+```
+
+The monitoring architecture is designed to distinguish metric deviations from meaningful operational issues.
+
+AI-generated explanations should be grounded in retrieved metrics and supporting evidence rather than treating every statistical fluctuation as a confirmed business incident.
+
+## 9.3. Automated Report API
+
+The planned FastAPI analyst service exposes dedicated endpoints for report retrieval and generation.
+
+| Method | Endpoint | Responsibility |
+|---|---|---|
+| POST | `/analyst/daily-report` | Generate Daily Intelligence Report |
+| POST | `/analyst/anomaly-alert` | Generate Anomaly Alert Report |
+| GET | `/analyst/reports/latest` | Retrieve the latest available report |
+
+These endpoints define the intended integration between the analytical backend and n8n.
+
+The final implementation will connect the report-generation service to PostgreSQL, Gemini, and Telegram delivery.
+
+## 9.4. Report Delivery
+
+Telegram is selected as the intended notification channel for automated reporting.
+
+The delivery architecture is designed to provide:
+
+- Scheduled Daily Intelligence Reports.
+- Event-triggered Anomaly Alerts.
+- Executive-friendly summaries.
+- Supporting KPI information.
+- Recommended investigation and corrective actions.
+
+*Implementation status: Daily reporting, anomaly-triggered reporting, Gemini-based analysis, and Telegram delivery are part of the defined architecture and remain under development. They should not yet be interpreted as fully operational production workflows.*
+
+---
+
+# 10. Technology Stack & Infrastructure Deployment
+
+## 10.1. Technology Stack
+
+| Technology | Purpose | Key Implementation |
+|---|---|---|
+| Python | Data Engineering | Crawlers, loaders, preprocessing, data validation |
+| PostgreSQL | Database Management | Raw, processed, and analytical data storage |
+| SQL | Data Analytics | Event aggregation, funnel analysis, KPI calculation |
+| FastAPI | Backend API | Python worker endpoints and analytical services |
+| n8n | Workflow Automation | Scheduled ingestion and workflow orchestration |
+| Metabase | Business Intelligence | Interactive Product Analytics and Social Listening dashboards |
+| Qwen2.5-7B-Instruct | Large Language Model | Aspect-Based Sentiment Analysis |
+| Gemini API | Generative AI | Business interpretation and report generation |
+| Kaggle GPU / T4 | Model Inference | Remote GPU execution for ABSA |
+| Docker | Containerization | Isolated application services |
+| Docker Compose | Infrastructure Orchestration | Multi-container environment deployment |
+| Telegram | Notification | Intended automated report delivery |
+
+## 10.2. Docker Infrastructure
+
+The local environment is organized around three primary containerized services.
 
 | Service | Docker Image | Port | Responsibility |
 |---|---|---:|---|
-| PostgreSQL | `postgres:16` | 5432 | Database |
+| PostgreSQL | `postgres:16` | 5433 (host mapping) | Database |
 | Metabase | `metabase/metabase:latest` | 3000 | Business Intelligence |
 | n8n | `docker.n8n.io/n8nio/n8n:latest` | 5678 | Workflow Automation |
+
+The FastAPI Worker operates separately in the local Windows environment and communicates with the orchestration layer through HTTP requests.
 
 ### Infrastructure Architecture
 
 ```mermaid
 flowchart TB
-    subgraph DC["DOCKER COMPOSE"]
-        P["PostgreSQL 16<br/>Port 5432"]
-        M["Metabase<br/>Port 3000"]
-        N["n8n<br/>Port 5678"]
+    subgraph LOCAL["LOCAL DEVELOPMENT ENVIRONMENT"]
+        subgraph DOCKER["DOCKER COMPOSE"]
+            P["PostgreSQL 16"]
+            M["Metabase"]
+            N["n8n"]
+        end
+
+        F["FastAPI Worker<br/>Windows Host"]
+        C["Python Crawlers & Processing"]
     end
 
-    U["User / Analyst"] --> M
+    K["Kaggle GPU / T4"]
+    G["Gemini API"]
+    T["Telegram"]
+
+    N --> F
+    F --> C
+    C --> P
     M --> P
-    N -.-> P
+
+    N --> K
+    N --> G
+    N --> T
 
     style P fill:#336791,color:#fff
     style M fill:#509EE3,color:#fff
     style N fill:#EA4B71,color:#fff
+    style G fill:#8B75C9,color:#fff
 ```
 
-### Running the Environment
+*The external AI and notification connections represent the target integration architecture.*
 
-**1. Clone the repository**
+## 10.3. Running the Environment
+
+### 1. Clone the Repository
 
 ```bash
 git clone <repository-url>
 cd <project-directory>
 ```
 
-**2. Start the Docker services**
+### 2. Start Docker Services
 
 ```bash
 docker compose up -d
 ```
 
-**3. Verify running containers**
+### 3. Verify Running Containers
 
 ```bash
 docker compose ps
 ```
 
-**4. Access the applications**
+### 4. Access Applications
 
 | Application | URL |
 |---|---|
 | Metabase | http://localhost:3000 |
 | n8n | http://localhost:5678 |
-| PostgreSQL | localhost:5432 |
+| PostgreSQL | localhost:5433 |
 
-**5. View service logs**
+### 5. Start FastAPI Worker
+
+Activate the project's Python environment and run the FastAPI application.
+
+```bash
+uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+```
+
+The command assumes the FastAPI entry point is `main.py` and the application object is named `app`; adjust it according to the actual project structure.
+
+### 6. View Container Logs
 
 ```bash
 docker compose logs -f
 ```
 
-**6. Stop the environment**
+### 7. Stop the Environment
 
 ```bash
 docker compose down
 ```
 
-> Note: Database credentials, environment variables, volume configuration, and connection settings should be defined in the project's Docker Compose configuration. The commands above assume the services and required configurations have already been prepared.
+---
 
-## 8.3. Connecting Metabase to PostgreSQL
+# 11. Key Analytical Findings
 
-After starting the environment:
+### Finding 1: Significant Conversion Drop-off Occurs During the Booking Journey
 
-1. Open Metabase at `http://localhost:3000`.
-2. Complete the initial setup.
-3. Navigate to Admin → Databases.
-4. Add a PostgreSQL database connection.
-5. Configure the database host, port, database name, username, and password.
-6. Select the relevant schemas and synchronize the database metadata.
+The Search Journey dashboard records 148,888 search sessions, while only 41,964 sessions progress to trip selection, representing a Search → Trip conversion rate of 28.18%.
 
-Once connected, PostgreSQL tables and SQL queries can be used as data sources for Metabase questions and dashboards.
+Further conversion declines occur at subsequent stages, highlighting the importance of investigating user friction throughout the booking process.
+
+### Finding 2: Payment Event Coverage Reveals Potential Tracking Gaps
+
+The Payment Journey dashboard identifies differences between payment method selection, checkout, and payment result events.
+
+These differences highlight the importance of investigating both booking abandonment and tracking consistency.
+
+### Finding 3: Customer Dissatisfaction Is Concentrated in Specific Experience Areas
+
+The Social Listening dashboard records 120 negative aspect mentions.
+
+Customer Support, Service Quality, and Refund & Cancellation are the three most frequently mentioned negative experience categories.
+
+### Finding 4: Behavioral Analytics and Customer Feedback Provide Complementary Insights
+
+Product Analytics explains where customers interact with or abandon the booking journey, while Social Listening provides additional context about their experiences.
+
+Combining these data sources creates opportunities for more comprehensive customer experience investigation.
+
+### Finding 5: AI Creates Opportunities for Proactive Decision Intelligence
+
+Traditional dashboards require analysts to manually inspect metrics and identify significant changes.
+
+The proposed AI-powered reporting architecture extends this process by connecting structured analytical data with generative AI, enabling automated insight generation and more proactive operational monitoring.
 
 ---
 
-# 9. Future Enhancements
+# 12. Future Enhancements
 
-### Automated Data Ingestion
+### Advanced Customer Journey Analytics
 
-Develop automated ingestion pipelines for behavioral tracking events and customer reviews, reducing manual data preparation and enabling more frequent analytical updates.
+Improve sessionization, event sequencing, and cross-device behavioral analysis to reconstruct customer journeys more accurately.
 
-### Advanced Sessionization
+### Automated Data Quality Monitoring
 
-Implement more robust session identification and event sequencing to reconstruct user journeys accurately across devices and application sessions.
+Introduce systematic validation for missing identifiers, duplicate events, inconsistent timestamps, and incomplete tracking sequences.
 
-### Incremental Data Processing
+### Expanded Social Listening Coverage
 
-Introduce incremental loading and transformation strategies to avoid repeatedly processing the entire tracking dataset as data volume increases.
+Integrate additional sources such as Facebook, Threads, Google Reviews, and other relevant customer feedback platforms.
 
-### Data Quality Monitoring
+### Fully Automated ABSA Pipeline
 
-Establish automated validation checks for missing identifiers, duplicate events, invalid timestamps, inconsistent event sequences, and incomplete payment tracking.
+Complete the end-to-end integration between Kaggle GPU inference, FastAPI, and PostgreSQL to automate the entire aspect-based sentiment processing lifecycle.
 
-### Advanced Customer Voice Analytics
+### AI-powered Natural Language Analytics
 
-Extend the existing social listening module with more advanced NLP techniques, including aspect-based sentiment analysis, topic modeling, and automated complaint categorization.
+Expand the AI Analyst to support natural-language business questions, analytical tool execution, SQL-based data retrieval, and evidence-grounded explanations.
 
-### Automated Operational Reporting
+### Advanced Anomaly Detection
 
-Extend the analytics infrastructure with n8n workflows to schedule reporting, monitor critical metrics, and distribute automated analytical summaries.
+Develop more sophisticated detection techniques using historical baselines, statistical thresholds, and machine learning to identify unusual changes in booking and customer experience metrics.
 
-### Predictive Customer Journey Analytics
+### Automated Executive Reporting
 
-Explore machine learning approaches for predicting booking conversion, identifying potential abandonment behavior, and detecting abnormal changes in customer activity.
+Complete the Daily Intelligence Report and Anomaly Alert workflows, including Gemini-based interpretation and Telegram delivery.
+
+### Predictive Customer Analytics
+
+Explore machine learning models for booking conversion prediction, abandonment risk estimation, and customer experience trend forecasting.
+
+### Production-ready Deployment
+
+Extend the current local infrastructure toward a production environment with improved monitoring, security, service reliability, and scalable data processing.
 
 ---
 
