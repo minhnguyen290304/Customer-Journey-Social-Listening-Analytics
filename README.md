@@ -563,7 +563,7 @@ This dashboard serves as the primary entry point for monitoring overall booking 
 
 ## 5.2. Search Journey
 
-![Search Journey](docs/images/search-journey.jpg)
+![Search Journey](docs/images/search-journey.png.jpg)
 
 The Search Journey dashboard examines user behavior during the initial booking stage.
 
