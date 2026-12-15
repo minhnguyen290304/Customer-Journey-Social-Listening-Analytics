@@ -1,4 +1,4 @@
-# 🚆 V-Platform Intelligence Platform: Integrating Product Analytics, Social Listening, and AI-driven Decision Support 
+# 🚆 Train Booking Platform Intelligence Platform: Integrating Product Analytics, Social Listening, and AI-driven Decision Support 
 
 > **An end-to-end Customer Intelligence platform integrating Product Analytics, Social Listening, NLP-powered customer feedback analysis, and AI-driven decision support to transform raw behavioral and customer data into actionable business intelligence.**
 
