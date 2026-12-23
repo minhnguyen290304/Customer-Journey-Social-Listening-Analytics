@@ -5,6 +5,9 @@
 > and AI-driven decision support to transform raw behavioral and
 > customer data into actionable business intelligence.**
 
+
+<img src="https://storage.googleapis.com/blogvxr-uploads/2026/05/010293a2-how-to-book-train-tickets-in-vietnam-online-4583923-5082104-1250x715.jpg" width="100%">
+
 ------------------------------------------------------------------------
 
 ## Project Overview
