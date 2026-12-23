@@ -1,0 +1,1041 @@
+{
+  "name": "Vexere - Social Listening Data Pipeline",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 2
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -336,
+        -48
+      ],
+      "id": "a134dee5-d5c5-47cc-b87e-054e1c6e3132",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8000/crawl/google-play",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -112,
+        -48
+      ],
+      "id": "19c349f3-9b32-4712-adf7-83d1fac55e86",
+      "name": "Crawl Google Play"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8000/crawl/app-store",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        112,
+        -48
+      ],
+      "id": "e6023f47-60f6-49e0-8621-3efb94327c4b",
+      "name": "Crawl App Store"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8000/load/google-play",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        336,
+        -48
+      ],
+      "id": "08153799-8c0b-4001-bd16-6a6a9c6d98e2",
+      "name": "Load Google Play"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8000/load/app-store",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        560,
+        -48
+      ],
+      "id": "99fea25f-dc28-4f14-acf1-562d12051f36",
+      "name": "Load App Store"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8000/process",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        784,
+        -48
+      ],
+      "id": "d316b5e1-2c13-4f0e-a4ec-9890e2501483",
+      "name": "Preprocess Social Data"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8000/normalize",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1008,
+        -48
+      ],
+      "id": "e1c00d9b-088b-4f06-b594-c6af4363e3c1",
+      "name": "Vietnamese Normalization"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8000/classify/ml-fallback",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1232,
+        -48
+      ],
+      "id": "d7326d48-52bd-496e-b522-a825745721d0",
+      "name": "ML Content Classification"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8000/sentiment/phobert",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1456,
+        -48
+      ],
+      "id": "5a491eaa-a7ff-4ff3-b0f4-cf7b90c6faae",
+      "name": "PhoBERT Sentiment Analysis"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8000/absa/run-batch",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1680,
+        -48
+      ],
+      "id": "51042c23-4cd9-4f51-bd94-7a3fcf7da2c1",
+      "name": "Qwen ABSA Batch"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1904,
+        -48
+      ],
+      "id": "7d89121e-ed1a-479e-80b8-31e8e6c3cce0",
+      "name": "Wait",
+      "webhookId": "d41d2acc-3922-4153-9dfb-ea94dab6b549"
+    },
+    {
+      "parameters": {
+        "url": "http://host.docker.internal:8000/absa/status",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        2128,
+        -48
+      ],
+      "id": "d8d80a82-fb40-4380-85d3-d1a547698285",
+      "name": "Check ABSA Status"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "632a64be-502e-4303-b61b-b9ccbfe09c86",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "completed",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        2336,
+        -48
+      ],
+      "id": "b71ab484-a2a8-4084-99a9-b8c0270e20fd",
+      "name": "ABSA Job Completed?"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "a8d2266c-e719-4f3f-96d7-b03c009b0851",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "failed",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        2528,
+        144
+      ],
+      "id": "f7b10b74-78ab-45a3-a61d-85dad655c5e4",
+      "name": "ABSA Job Failed?"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "af092c27-22e8-402e-96fa-84f33a8f5ca4",
+              "leftValue": "={{ !!$json.started_at && (Date.now() - Date.parse($json.started_at)) >= 30 * 60 * 1000 }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        2768,
+        288
+      ],
+      "id": "2c07b438-ae2c-4f61-8131-5124a5754166",
+      "name": "ABSA Timeout?"
+    },
+    {
+      "parameters": {
+        "errorMessage": "={{ 'ABSA pipeline failed: ' + ($json.error || 'Unknown error') }}"
+      },
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        3264,
+        160
+      ],
+      "id": "bd42b4bf-6f74-4420-a47e-01910e08e902",
+      "name": "ABSA Failed - Stop Workflow"
+    },
+    {
+      "parameters": {
+        "errorMessage": "ABSA pipeline exceeded the 30-minute timeout."
+      },
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        2976,
+        192
+      ],
+      "id": "ebe27cf9-24e2-47ee-a779-59944b098e3f",
+      "name": "Stop And Error - Timeout"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "\nINSERT INTO analytics.anomaly_events (\n    metric_date,\n    data_source,\n    metric_name,\n    metric_value,\n    baseline_value,\n    deviation_pct,\n    severity,\n    description\n)\nSELECT\n    metric_date,\n    data_source,\n    metric_name,\n    metric_value,\n    baseline_value,\n    deviation_pct,\n    severity,\n    description\nFROM analytics.v_anomaly_candidates\nON CONFLICT (\n    metric_date,\n    data_source,\n    metric_name\n)\nDO NOTHING\nRETURNING\n    anomaly_id,\n    metric_date,\n    data_source,\n    metric_name,\n    severity;\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        3248,
+        -176
+      ],
+      "id": "50502763-7f36-4ec4-a788-ab2431cc8841",
+      "name": "Detect New Anomalies",
+      "credentials": {
+        "postgres": {
+          "id": "6Qaw8h2vjJMZgeGN",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT\n    batch_id,\n    total_reviews,\n    imported_reviews,\n    completed_reviews,\n    batch_status,\n    (\n        batch_status = 'completed'\n        AND total_reviews = imported_reviews\n        AND total_reviews = completed_reviews\n        AND total_reviews = {{ $json.review_count }}\n    ) AS verified\nFROM processed.absa_batch_runs\nWHERE batch_id = '{{ $json.batch_id }}';",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        2768,
+        32
+      ],
+      "id": "261b4e2f-6734-4ef4-be86-4d39f5a92831",
+      "name": "Verify ABSA Import",
+      "credentials": {
+        "postgres": {
+          "id": "6Qaw8h2vjJMZgeGN",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "1c7733ea-3e62-4d5c-b87b-5942950ea1bf",
+              "leftValue": "={{ $json.verified }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        2992,
+        -48
+      ],
+      "id": "9f1969d2-8351-44d7-9d11-e99c5b31bf5e",
+      "name": "ABSA Import Verified?"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 20
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        2880,
+        -672
+      ],
+      "id": "42b0f42e-e005-4216-8cd4-650b98a0f991",
+      "name": "Schedule Trigger1"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "\nWITH date_range AS (\n    SELECT\n        CURRENT_DATE - 1 AS report_date,\n        CURRENT_DATE - 2 AS previous_date\n),\n\n-- ==========================================\n-- 1. PRODUCT ANALYTICS\n-- ==========================================\nproduct_daily AS (\n    SELECT\n        COUNT(*) FILTER (\n            WHERE e.event_time::date = d.report_date\n        ) AS total_events,\n\n        COUNT(DISTINCT e.device_id) FILTER (\n            WHERE e.event_time::date = d.report_date\n        ) AS active_devices,\n\n        COUNT(*) FILTER (\n            WHERE e.event_name = 'view_load'\n              AND e.event_time::date = d.report_date\n        ) AS view_load_events,\n\n        COUNT(*) FILTER (\n            WHERE e.event_name = 'trip_select'\n              AND e.event_time::date = d.report_date\n        ) AS trip_select_events,\n\n        COUNT(*) FILTER (\n            WHERE e.event_name = 'seat_select'\n              AND e.event_time::date = d.report_date\n        ) AS seat_select_events,\n\n        COUNT(*) FILTER (\n            WHERE e.event_name = 'information_fill'\n              AND e.event_time::date = d.report_date\n        ) AS information_fill_events,\n\n        COUNT(*) FILTER (\n            WHERE e.event_name = 'checkout'\n              AND e.event_time::date = d.report_date\n        ) AS checkout_events,\n\n        COUNT(DISTINCT e.order_id) FILTER (\n            WHERE e.event_name = 'checkout'\n              AND e.order_id IS NOT NULL\n              AND e.event_time::date = d.report_date\n        ) AS checkout_orders,\n\n        COUNT(*) FILTER (\n            WHERE e.event_name = 'coupon_apply'\n              AND e.event_time::date = d.report_date\n        ) AS coupon_events,\n\n        COUNT(*) FILTER (\n            WHERE e.event_name = 'server_cancel'\n              AND e.event_time::date = d.report_date\n        ) AS server_cancel_events,\n\n        COUNT(DISTINCT e.order_id) FILTER (\n            WHERE e.event_name = 'server_cancel'\n              AND e.order_id IS NOT NULL\n              AND e.event_time::date = d.report_date\n        ) AS cancelled_orders,\n\n        COUNT(*) FILTER (\n            WHERE e.event_name = 'back'\n              AND e.event_time::date = d.report_date\n        ) AS back_events,\n\n        COUNT(*) FILTER (\n            WHERE e.event_name = 'sort'\n              AND e.event_time::date = d.report_date\n        ) AS sort_events,\n\n        -- Previous day\n        COUNT(*) FILTER (\n            WHERE e.event_time::date = d.previous_date\n        ) AS prev_total_events,\n\n        COUNT(DISTINCT e.device_id) FILTER (\n            WHERE e.event_time::date = d.previous_date\n        ) AS prev_active_devices,\n\n        COUNT(*) FILTER (\n            WHERE e.event_name = 'checkout'\n              AND e.event_time::date = d.previous_date\n        ) AS prev_checkout_events,\n\n        COUNT(DISTINCT e.order_id) FILTER (\n            WHERE e.event_name = 'checkout'\n              AND e.order_id IS NOT NULL\n              AND e.event_time::date = d.previous_date\n        ) AS prev_checkout_orders,\n\n        COUNT(*) FILTER (\n            WHERE e.event_name = 'server_cancel'\n              AND e.event_time::date = d.previous_date\n        ) AS prev_server_cancel_events\n\n    FROM processed.tracking_events_clean e\n    CROSS JOIN date_range d\n    WHERE e.event_time >= d.previous_date\n      AND e.event_time < d.report_date + 1\n),\n\n-- ==========================================\n-- 2. SOCIAL LISTENING\n-- ==========================================\nsocial_daily AS (\n    SELECT\n        COUNT(*) FILTER (\n            WHERE p.created_at::date = d.report_date\n        ) AS total_reviews,\n\n        COUNT(DISTINCT p.platform) FILTER (\n            WHERE p.created_at::date = d.report_date\n        ) AS active_platforms,\n\n        COUNT(*) FILTER (\n            WHERE LOWER(p.sentiment) = 'positive'\n              AND p.created_at::date = d.report_date\n        ) AS positive_reviews,\n\n        COUNT(*) FILTER (\n            WHERE LOWER(p.sentiment) = 'neutral'\n              AND p.created_at::date = d.report_date\n        ) AS neutral_reviews,\n\n        COUNT(*) FILTER (\n            WHERE LOWER(p.sentiment) = 'negative'\n              AND p.created_at::date = d.report_date\n        ) AS negative_reviews,\n\n        COUNT(*) FILTER (\n            WHERE p.created_at::date = d.previous_date\n        ) AS prev_total_reviews,\n\n        COUNT(*) FILTER (\n            WHERE LOWER(p.sentiment) = 'positive'\n              AND p.created_at::date = d.previous_date\n        ) AS prev_positive_reviews,\n\n        COUNT(*) FILTER (\n            WHERE LOWER(p.sentiment) = 'neutral'\n              AND p.created_at::date = d.previous_date\n        ) AS prev_neutral_reviews,\n\n        COUNT(*) FILTER (\n            WHERE LOWER(p.sentiment) = 'negative'\n              AND p.created_at::date = d.previous_date\n        ) AS prev_negative_reviews\n\n    FROM processed.social_posts p\n    CROSS JOIN date_range d\n    WHERE p.created_at >= d.previous_date\n      AND p.created_at < d.report_date + 1\n),\n\n-- ==========================================\n-- 3. ASPECT ANALYSIS\n-- ==========================================\naspect_daily AS (\n    SELECT\n        COALESCE(\n            jsonb_agg(\n                jsonb_build_object(\n                    'aspect', aspect,\n                    'total_mentions', total_mentions,\n                    'positive_mentions', positive_mentions,\n                    'negative_mentions', negative_mentions\n                )\n                ORDER BY total_mentions DESC\n            ) FILTER (WHERE rn <= 5),\n            '[]'::jsonb\n        ) AS top_aspects\n    FROM (\n        SELECT\n            a.aspect,\n            COUNT(*) AS total_mentions,\n\n            COUNT(*) FILTER (\n                WHERE LOWER(a.sentiment) = 'positive'\n            ) AS positive_mentions,\n\n            COUNT(*) FILTER (\n                WHERE LOWER(a.sentiment) = 'negative'\n            ) AS negative_mentions,\n\n            ROW_NUMBER() OVER (\n                ORDER BY COUNT(*) DESC\n            ) AS rn\n\n        FROM processed.social_post_aspects a\n        JOIN processed.social_posts p\n            ON p.post_id = a.post_id\n        CROSS JOIN date_range d\n\n        WHERE p.created_at >= d.previous_date\n          AND p.created_at < d.report_date + 1\n          AND p.created_at::date = d.report_date\n\n        GROUP BY a.aspect\n    ) ranked_aspects\n),\n\n-- ==========================================\n-- 4. ANOMALY MONITORING\n-- ==========================================\nanomaly_daily AS (\n    SELECT\n        COUNT(*) FILTER (\n            WHERE LOWER(severity) = 'critical'\n              AND metric_date = d.report_date\n        ) AS critical_anomalies,\n\n        COUNT(*) FILTER (\n            WHERE LOWER(severity) = 'warning'\n              AND metric_date = d.report_date\n        ) AS warning_anomalies,\n\n        COUNT(*) FILTER (\n            WHERE LOWER(status) = 'new'\n              AND metric_date = d.report_date\n        ) AS new_anomalies,\n\n        COUNT(*) FILTER (\n            WHERE metric_date = d.report_date\n        ) AS total_anomalies,\n\n        COUNT(*) FILTER (\n            WHERE LOWER(severity) = 'critical'\n              AND metric_date = d.previous_date\n        ) AS prev_critical_anomalies,\n\n        COUNT(*) FILTER (\n            WHERE LOWER(severity) = 'warning'\n              AND metric_date = d.previous_date\n        ) AS prev_warning_anomalies\n\n    FROM analytics.anomaly_events\n    CROSS JOIN date_range d\n    WHERE metric_date IN (\n        d.report_date,\n        d.previous_date\n    )\n)\n\n-- ==========================================\n-- 5. FINAL DAILY REPORT DATA\n-- ==========================================\nSELECT\n    d.report_date,\n    d.previous_date,\n\n    -- Social Listening\n    COALESCE(s.total_reviews, 0) AS total_reviews,\n    COALESCE(s.active_platforms, 0) AS active_platforms,\n    COALESCE(s.positive_reviews, 0) AS positive_reviews,\n    COALESCE(s.neutral_reviews, 0) AS neutral_reviews,\n    COALESCE(s.negative_reviews, 0) AS negative_reviews,\n\n    -- Previous day Social Listening\n    COALESCE(s.prev_total_reviews, 0) AS prev_total_reviews,\n    COALESCE(s.prev_positive_reviews, 0) AS prev_positive_reviews,\n    COALESCE(s.prev_neutral_reviews, 0) AS prev_neutral_reviews,\n    COALESCE(s.prev_negative_reviews, 0) AS prev_negative_reviews,\n\n    -- Aspect Analysis\n    a.top_aspects,\n\n    -- Product Analytics\n    COALESCE(p.total_events, 0) AS total_events,\n    COALESCE(p.active_devices, 0) AS active_devices,\n    COALESCE(p.view_load_events, 0) AS view_load_events,\n    COALESCE(p.trip_select_events, 0) AS trip_select_events,\n    COALESCE(p.seat_select_events, 0) AS seat_select_events,\n    COALESCE(p.information_fill_events, 0) AS information_fill_events,\n    COALESCE(p.checkout_events, 0) AS checkout_events,\n    COALESCE(p.checkout_orders, 0) AS checkout_orders,\n    COALESCE(p.coupon_events, 0) AS coupon_events,\n    COALESCE(p.server_cancel_events, 0) AS server_cancel_events,\n    COALESCE(p.cancelled_orders, 0) AS cancelled_orders,\n    COALESCE(p.back_events, 0) AS back_events,\n    COALESCE(p.sort_events, 0) AS sort_events,\n\n    -- Previous day Product Analytics\n    COALESCE(p.prev_total_events, 0) AS prev_total_events,\n    COALESCE(p.prev_active_devices, 0) AS prev_active_devices,\n    COALESCE(p.prev_checkout_events, 0) AS prev_checkout_events,\n    COALESCE(p.prev_checkout_orders, 0) AS prev_checkout_orders,\n    COALESCE(p.prev_server_cancel_events, 0) AS prev_server_cancel_events,\n\n    -- Anomaly Monitoring\n    COALESCE(an.critical_anomalies, 0) AS critical_anomalies,\n    COALESCE(an.warning_anomalies, 0) AS warning_anomalies,\n    COALESCE(an.new_anomalies, 0) AS new_anomalies,\n    COALESCE(an.total_anomalies, 0) AS total_anomalies,\n\n    -- Previous day Anomaly\n    COALESCE(an.prev_critical_anomalies, 0) AS prev_critical_anomalies,\n    COALESCE(an.prev_warning_anomalies, 0) AS prev_warning_anomalies\n\nFROM date_range d\nCROSS JOIN product_daily p\nCROSS JOIN social_daily s\nCROSS JOIN aspect_daily a\nCROSS JOIN anomaly_daily an;\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        3216,
+        -672
+      ],
+      "id": "a928685b-6069-49d2-919f-3e97c6839601",
+      "name": "Query Daily Metrics",
+      "credentials": {
+        "postgres": {
+          "id": "6Qaw8h2vjJMZgeGN",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8000/analyst/daily-report",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        3536,
+        -672
+      ],
+      "id": "fe3fc3b2-0787-4cbc-a717-68fe9f6fab6f",
+      "name": "Generate Daily AI Report",
+      "retryOnFail": true,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst report = $input.first().json.report_json;\n\nconst data = typeof report === 'string'\n  ? JSON.parse(report)\n  : report;\n\nconst date = data.report_date || '13/12/2026';\n\nlet message = `📊 DAILY INTELLIGENCE REPORT\n📅 Ngày báo cáo: ${date}\n\n`;\n\nif (data.executive_summary) {\n  message += `📝 TỔNG QUAN\n${data.executive_summary}\n\n`;\n}\n\nif (data.customer_pain_points?.length) {\n  message += `⚠️ CUSTOMER PAIN POINTS\n`;\n\n  for (const item of data.customer_pain_points) {\n    message += `• ${item.aspect} (${item.priority})\n${item.evidence}\n\n`;\n  }\n}\n\nif (data.customer_sentiment_findings?.length) {\n  message += `💬 SENTIMENT FINDINGS\n`;\n\n  for (const item of data.customer_sentiment_findings) {\n    message += `• ${item.finding}\n${item.evidence}\nHạn chế: ${item.limitation}\n\n`;\n  }\n}\n\nif (data.recommended_actions?.length) {\n  message += `🎯 RECOMMENDED ACTIONS\n`;\n\n  for (const item of data.recommended_actions) {\n    message += `• Team: ${item.team || 'Chưa phân công'}\n${item.action}\nLý do: ${item.reason}\n\n`;\n  }\n}\n\nreturn [{\n  json: {\n    report_id: $input.first().json.report_id,\n    message\n  }\n}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4176,
+        -672
+      ],
+      "id": "c637f934-0ab3-43b3-810a-2474c202cf72",
+      "name": "Format Daily Report"
+    },
+    {
+      "parameters": {
+        "chatId": "9190434183",
+        "text": "={{ $json.message }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        4432,
+        -672
+      ],
+      "id": "22aa3859-0bfb-4f63-b84a-135bc6f68f21",
+      "name": "Telegram – Send Message",
+      "webhookId": "171ed39d-29ef-4ddf-9701-62358646d8d3",
+      "credentials": {
+        "telegramApi": {
+          "id": "93q5vD5WAOl2fbMu",
+          "name": "Vexere Telegram Bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT\n    report_id,\n    report_type,\n    generated_at,\n    model,\n    report_json\nFROM analytics.ai_reports\nWHERE report_id = {{ $json.report_id }};",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        3872,
+        -672
+      ],
+      "id": "bb19db20-39a0-4e0d-899f-f904d18cf6c5",
+      "name": "Get Daily Report",
+      "credentials": {
+        "postgres": {
+          "id": "6Qaw8h2vjJMZgeGN",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "UPDATE analytics.ai_reports\nSET delivery_status = 'sent'\nWHERE report_id = {{ $('Format Daily Report').first().json.report_id }};\n\n\nSELECT report_id, delivery_status\nFROM analytics.ai_reports\nWHERE report_id = 4;",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        4656,
+        -672
+      ],
+      "id": "0b25d8f3-206c-43aa-8305-d9b03ad2e060",
+      "name": "Update Report Delivery Status",
+      "credentials": {
+        "postgres": {
+          "id": "6Qaw8h2vjJMZgeGN",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 30
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        2880,
+        -416
+      ],
+      "id": "ccd5f5e7-0425-443d-92f8-13a540717d1b",
+      "name": "Anomaly Alert Trigger"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT\n    anomaly_id,\n    metric_date,\n    data_source,\n    metric_name,\n    metric_value,\n    baseline_value,\n    deviation_pct,\n    severity,\n    description\nFROM analytics.anomaly_events\nWHERE status = 'new'\nORDER BY\n    CASE severity\n        WHEN 'critical' THEN 1\n        WHEN 'warning' THEN 2\n        ELSE 3\n    END,\n    detected_at DESC;",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        3216,
+        -416
+      ],
+      "id": "61551e29-4315-4d1a-9987-bd2f1e065e92",
+      "name": "Query Pending Anomalies",
+      "credentials": {
+        "postgres": {
+          "id": "6Qaw8h2vjJMZgeGN",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=http://host.docker.internal:8000/analyst/anomaly-alert/{{ $json.anomaly_id }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        3536,
+        -416
+      ],
+      "id": "37a6ad31-783a-4d59-9e08-d584f94da33e",
+      "name": "Generate AI Anomaly Report",
+      "retryOnFail": true,
+      "maxTries": 5,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "url": "http://host.docker.internal:8000/health",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1568,
+        -1216
+      ],
+      "id": "e66e5575-cf26-46a4-af4d-f8d1813ddc7f",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT\n    report_id,\n    report_type,\n    generated_at,\n    model,\n    report_json\nFROM analytics.ai_reports\nWHERE report_id = {{ $json.report_id }};",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        3872,
+        -416
+      ],
+      "id": "7f3c9c94-0943-4392-8123-7e2f413af32c",
+      "name": "Get Anomaly Alert Notification",
+      "credentials": {
+        "postgres": {
+          "id": "6Qaw8h2vjJMZgeGN",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst report = $input.first().json.report_json;\n\nconst data = typeof report === 'string'\n  ? JSON.parse(report)\n  : report;\n\nconst date = data.report_date || '13/12/2026';\n\nlet message = `📊 Anomaly Alert Notification\n📅 Ngày báo cáo: ${date}\n\n`;\n\nif (data.executive_summary) {\n  message += `📝 TỔNG QUAN\n${data.executive_summary}\n\n`;\n}\n\nif (data.customer_pain_points?.length) {\n  message += `⚠️ CUSTOMER PAIN POINTS\n`;\n\n  for (const item of data.customer_pain_points) {\n    message += `• ${item.aspect} (${item.priority})\n${item.evidence}\n\n`;\n  }\n}\n\nif (data.customer_sentiment_findings?.length) {\n  message += `💬 SENTIMENT FINDINGS\n`;\n\n  for (const item of data.customer_sentiment_findings) {\n    message += `• ${item.finding}\n${item.evidence}\nHạn chế: ${item.limitation}\n\n`;\n  }\n}\n\nif (data.recommended_actions?.length) {\n  message += `🎯 RECOMMENDED ACTIONS\n`;\n\n  for (const item of data.recommended_actions) {\n    message += `• Team: ${item.team || 'Chưa phân công'}\n${item.action}\nLý do: ${item.reason}\n\n`;\n  }\n}\n\nreturn [{\n  json: {\n    report_id: $input.first().json.report_id,\n    message\n  }\n}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4192,
+        -416
+      ],
+      "id": "70b7feca-dbfd-4d11-afab-a0eab1ef9a20",
+      "name": "Format Anomaly Alert Notification"
+    },
+    {
+      "parameters": {
+        "chatId": "9190434183",
+        "text": "={{ $json.message }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        4432,
+        -416
+      ],
+      "id": "1d3ef748-7976-40da-8544-1519444c577f",
+      "name": "Telegram – Send Message1",
+      "webhookId": "171ed39d-29ef-4ddf-9701-62358646d8d3",
+      "credentials": {
+        "telegramApi": {
+          "id": "93q5vD5WAOl2fbMu",
+          "name": "Vexere Telegram Bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "UPDATE analytics.ai_reports\nSET delivery_status = 'sent'\nWHERE report_id = {{ $('Format Anomaly Alert Notification').first().json.report_id }};\n\n\nSELECT report_id, delivery_status\nFROM analytics.ai_reports\nWHERE report_id = 4;",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        4672,
+        -416
+      ],
+      "id": "0a5ff6f7-6a85-4383-8dd0-253a2f6c2e32",
+      "name": "Update Report Delivery Status1",
+      "credentials": {
+        "postgres": {
+          "id": "6Qaw8h2vjJMZgeGN",
+          "name": "Postgres account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Crawl Google Play",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Crawl Google Play": {
+      "main": [
+        [
+          {
+            "node": "Crawl App Store",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Crawl App Store": {
+      "main": [
+        [
+          {
+            "node": "Load Google Play",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Load Google Play": {
+      "main": [
+        [
+          {
+            "node": "Load App Store",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Load App Store": {
+      "main": [
+        [
+          {
+            "node": "Preprocess Social Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preprocess Social Data": {
+      "main": [
+        [
+          {
+            "node": "Vietnamese Normalization",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Vietnamese Normalization": {
+      "main": [
+        [
+          {
+            "node": "ML Content Classification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ML Content Classification": {
+      "main": [
+        [
+          {
+            "node": "PhoBERT Sentiment Analysis",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "PhoBERT Sentiment Analysis": {
+      "main": [
+        [
+          {
+            "node": "Qwen ABSA Batch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Qwen ABSA Batch": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Check ABSA Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check ABSA Status": {
+      "main": [
+        [
+          {
+            "node": "ABSA Job Completed?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ABSA Job Completed?": {
+      "main": [
+        [
+          {
+            "node": "Verify ABSA Import",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "ABSA Job Failed?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ABSA Job Failed?": {
+      "main": [
+        [
+          {
+            "node": "Verify ABSA Import",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "ABSA Timeout?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ABSA Timeout?": {
+      "main": [
+        [
+          {
+            "node": "Stop And Error - Timeout",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify ABSA Import": {
+      "main": [
+        [
+          {
+            "node": "ABSA Import Verified?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ABSA Import Verified?": {
+      "main": [
+        [
+          {
+            "node": "Detect New Anomalies",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "ABSA Failed - Stop Workflow",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger1": {
+      "main": [
+        [
+          {
+            "node": "Query Daily Metrics",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Detect New Anomalies": {
+      "main": [
+        []
+      ]
+    },
+    "Query Daily Metrics": {
+      "main": [
+        [
+          {
+            "node": "Generate Daily AI Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Daily AI Report": {
+      "main": [
+        [
+          {
+            "node": "Get Daily Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Daily Report": {
+      "main": [
+        [
+          {
+            "node": "Telegram – Send Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Daily Report": {
+      "main": [
+        [
+          {
+            "node": "Format Daily Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram – Send Message": {
+      "main": [
+        [
+          {
+            "node": "Update Report Delivery Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anomaly Alert Trigger": {
+      "main": [
+        [
+          {
+            "node": "Query Pending Anomalies",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Query Pending Anomalies": {
+      "main": [
+        [
+          {
+            "node": "Generate AI Anomaly Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate AI Anomaly Report": {
+      "main": [
+        [
+          {
+            "node": "Get Anomaly Alert Notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Anomaly Alert Notification": {
+      "main": [
+        [
+          {
+            "node": "Format Anomaly Alert Notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Anomaly Alert Notification": {
+      "main": [
+        [
+          {
+            "node": "Telegram – Send Message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram – Send Message1": {
+      "main": [
+        [
+          {
+            "node": "Update Report Delivery Status1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "6dcd11db-b4de-4319-ba53-ce07575fe264",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "20d3fb74875886a8dcc54765c5159c0e40295dab034159500b21b844aa188b2c"
+  },
+  "nodeGroups": [],
+  "id": "dh7TAGHIj4j2amRt",
+  "tags": []
+}
