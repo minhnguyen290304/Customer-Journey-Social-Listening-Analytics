@@ -1838,7 +1838,7 @@ monitoring coverage, and more robust delivery handling.
 ### Predictive Customer Analytics
 
 Explore machine learning models for booking conversion prediction,
-abandonment risk estimation, and customer experience trend forecasting.
+abandonment risk estimation, and customer experience trend forecasting. 
 
 ### Production-ready Deployment
 
