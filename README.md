@@ -719,7 +719,7 @@ navigation behavior.
 ## 5.3. Trip Journey
 
 <figure>
-<img src="docs/images/trip-journey.jpg" alt="Trip Journey" />
+<img src="docs/images/trip-journey.png.jpg" alt="Trip Journey" />
 <figcaption aria-hidden="true">Trip Journey</figcaption>
 </figure>
 
